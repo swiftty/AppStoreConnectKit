@@ -1,0 +1,60 @@
+import Foundation
+import AppStoreConnectKit_Core
+
+public struct GameCenterLeaderboardSetLocalizationResponse: Hashable, Codable, Sendable {
+    public var data: GameCenterLeaderboardSetLocalization
+
+    public var included: [Included]?
+
+    public var links: DocumentLinks
+
+    public init(
+        data: GameCenterLeaderboardSetLocalization,
+        included: [Included]? = nil,
+        links: DocumentLinks
+    ) {
+        self.data = data
+        self.included = included
+        self.links = links
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case data
+        case included
+        case links
+    }
+}
+
+extension GameCenterLeaderboardSetLocalizationResponse {
+    public enum Included: Hashable, Codable, Sendable {
+        case gameCenterLeaderboardSetImage(GameCenterLeaderboardSetImage)
+
+        case gameCenterLeaderboardSet(GameCenterLeaderboardSet)
+
+        public init(from decoder: any Decoder) throws {
+            self = try {
+                var lastError: any Error!
+                do {
+                    return .gameCenterLeaderboardSetImage(try GameCenterLeaderboardSetImage(from: decoder))
+                } catch {
+                    lastError = error
+                }
+                do {
+                    return .gameCenterLeaderboardSet(try GameCenterLeaderboardSet(from: decoder))
+                } catch {
+                    lastError = error
+                }
+                throw lastError
+            }()
+        }
+
+        public func encode(to encoder: any Encoder) throws {
+            switch self {
+            case .gameCenterLeaderboardSetImage(let value):
+                try value.encode(to: encoder)
+            case .gameCenterLeaderboardSet(let value):
+                try value.encode(to: encoder)
+            }
+        }
+    }
+}

@@ -10,7 +10,7 @@ private func toURLString<E: Endpoint>(_ e: E) throws -> String? {
 
 final class GetEndpointTests: XCTestCase {
     func testAppCategories() throws {
-        var endpoint = V1.AppCategories.GET()
+        var endpoint = AppCategoriesGetCollection()
         XCTAssertEqual(try toURLString(endpoint),
                        "https://api.appstoreconnect.apple.com/v1/appCategories")
 
