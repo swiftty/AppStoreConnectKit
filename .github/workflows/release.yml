@@ -16,7 +16,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: swiftty/nextversion@v0.0.1
         id: nextversion
         with:
@@ -33,7 +33,7 @@ jobs:
           git add README.md
           git commit -m 'update README.md'
           git push origin main
-      - uses: softprops/action-gh-release@v3
+      - uses: softprops/action-gh-release@v3.0.6
         with:
           generate_release_notes: true
           tag_name: ${{ steps.nextversion.outputs.next }}
