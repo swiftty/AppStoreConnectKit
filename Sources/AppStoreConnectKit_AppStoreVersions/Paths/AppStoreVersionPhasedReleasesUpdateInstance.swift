@@ -1,0 +1,57 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+import AppStoreConnectKit_Core
+
+public struct AppStoreVersionPhasedReleasesUpdateInstance: Endpoint {
+    public typealias Response = AppStoreVersionPhasedReleaseResponse
+
+    public var path: String {
+        return "/v1/appStoreVersionPhasedReleases/\(id)"
+    }
+
+    /// the id of the requested resource
+    public var id: String
+
+    public var parameters: Parameters
+
+    public init(
+        id: String,
+        parameters: Parameters
+    ) {
+        self.id = id
+        self.parameters = parameters
+    }
+
+    public func request(with baseURL: URL) throws -> URLRequest? {
+        var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: true)
+        components?.path = path
+        var urlRequest = components?.url.map { URLRequest(url: $0) }
+        urlRequest?.httpMethod = "PATCH"
+        urlRequest?.httpBody = try JSONEncoder().encode(parameters.body)
+        urlRequest?.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        return urlRequest
+    }
+
+    public static func response(from data: Data, urlResponse: HTTPURLResponse) throws -> Response {
+        let decoder = JSONDecoder()
+        switch urlResponse.statusCode {
+        case 200:
+            return try decoder.decode(AppStoreVersionPhasedReleaseResponse.self, from: data)
+        case 400, 401, 403, 404, 409, 422, 429:
+            throw try decoder.decode(ErrorResponse.self, from: data)
+        default:
+            throw try decoder.decode(ErrorResponse.self, from: data)
+        }
+    }
+
+    public struct Parameters: Hashable, Sendable {
+        /// AppStoreVersionPhasedRelease representation
+        public var body: AppStoreVersionPhasedReleaseUpdateRequest
+
+        public init(body: AppStoreVersionPhasedReleaseUpdateRequest) {
+            self.body = body
+        }
+    }
+}

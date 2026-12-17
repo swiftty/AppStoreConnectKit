@@ -1,0 +1,86 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+import AppStoreConnectKit_Core
+
+public struct AlternativeDistributionPackageDeltasGetInstance: Endpoint {
+    public typealias Response = AlternativeDistributionPackageDeltaResponse
+
+    public var path: String {
+        return "/v1/alternativeDistributionPackageDeltas/\(id)"
+    }
+
+    /// the id of the requested resource
+    public var id: String
+
+    public var parameters: Parameters = Parameters()
+
+    public init(
+        id: String,
+        parameters: Parameters = Parameters()
+    ) {
+        self.id = id
+        self.parameters = parameters
+    }
+
+    public func request(with baseURL: URL) throws -> URLRequest? {
+        var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: true)
+        components?.path = path
+        components?.queryItems = [
+            URLQueryItem(name: "fields[alternativeDistributionPackageDeltas]", value: parameters.fields[.alternativeDistributionPackageDeltas]?.map(\.rawValue).joined(separator: ",")),
+        ].filter { $0.value != nil }
+        if components?.queryItems?.isEmpty ?? false {
+            components?.queryItems = nil
+        }
+        var urlRequest = components?.url.map { URLRequest(url: $0) }
+        urlRequest?.httpMethod = "GET"
+        return urlRequest
+    }
+
+    public static func response(from data: Data, urlResponse: HTTPURLResponse) throws -> Response {
+        let decoder = JSONDecoder()
+        switch urlResponse.statusCode {
+        case 200:
+            return try decoder.decode(AlternativeDistributionPackageDeltaResponse.self, from: data)
+        case 400, 401, 403, 404, 429:
+            throw try decoder.decode(ErrorResponse.self, from: data)
+        default:
+            throw try decoder.decode(ErrorResponse.self, from: data)
+        }
+    }
+
+    public struct Parameters: Hashable, Sendable {
+        public var fields: Fields = Fields()
+
+        public init() {}
+
+        public struct Fields: Hashable, Sendable {
+            public subscript<T: Hashable & Sendable>(_ relation: RelationKey<Fields, T>) -> T {
+                get { values[relation.relation] }
+                set { values[relation.relation] = newValue }
+            }
+
+            private var values = RelationValues()
+        }
+
+        public struct FieldsAlternativeDistributionPackageDeltas: Hashable, Codable, RawRepresentable, CustomStringConvertible, Sendable {
+            public static var url: Self { Self(rawValue: "url") }
+            public static var urlExpirationDate: Self { Self(rawValue: "urlExpirationDate") }
+            public static var alternativeDistributionKeyBlob: Self { Self(rawValue: "alternativeDistributionKeyBlob") }
+            public static var fileChecksum: Self { Self(rawValue: "fileChecksum") }
+            public var description: String { return rawValue }
+            public var rawValue: String
+            public init(rawValue: String) {
+                self.rawValue = rawValue
+            }
+        }
+    }
+}
+
+extension RelationKey where Group == AlternativeDistributionPackageDeltasGetInstance.Parameters.Fields {
+    /// the fields to include for returned resources of type alternativeDistributionPackageDeltas
+    public static var alternativeDistributionPackageDeltas: RelationKey<AlternativeDistributionPackageDeltasGetInstance.Parameters.Fields, [AlternativeDistributionPackageDeltasGetInstance.Parameters.FieldsAlternativeDistributionPackageDeltas]?> {
+        .init(Relation(key: "fields[alternativeDistributionPackageDeltas]"))
+    }
+}

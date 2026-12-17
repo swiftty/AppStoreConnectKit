@@ -1,0 +1,94 @@
+import Foundation
+
+public struct BetaAppReviewDetailUpdateRequest: Hashable, Codable, Sendable {
+    public var data: DataValue
+
+    public init(data: DataValue) {
+        self.data = data
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case data
+    }
+}
+
+extension BetaAppReviewDetailUpdateRequest {
+    public struct DataValue: Hashable, Codable, Sendable {
+        public var type: `Type` = .betaAppReviewDetails
+
+        public var id: String
+
+        public var attributes: Attributes?
+
+        public init(
+            type: `Type` = .betaAppReviewDetails,
+            id: String,
+            attributes: Attributes? = nil
+        ) {
+            self.type = type
+            self.id = id
+            self.attributes = attributes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case type
+            case id
+            case attributes
+        }
+    }
+}
+
+extension BetaAppReviewDetailUpdateRequest.DataValue {
+    public enum `Type`: String, Hashable, Codable, Sendable {
+        case betaAppReviewDetails
+    }
+
+    public struct Attributes: Hashable, Codable, Sendable {
+        public var contactFirstName: String?
+
+        public var contactLastName: String?
+
+        public var contactPhone: String?
+
+        public var contactEmail: String?
+
+        public var demoAccountName: String?
+
+        public var demoAccountPassword: String?
+
+        public var demoAccountRequired: Bool?
+
+        public var notes: String?
+
+        public init(
+            contactFirstName: String? = nil,
+            contactLastName: String? = nil,
+            contactPhone: String? = nil,
+            contactEmail: String? = nil,
+            demoAccountName: String? = nil,
+            demoAccountPassword: String? = nil,
+            demoAccountRequired: Bool? = nil,
+            notes: String? = nil
+        ) {
+            self.contactFirstName = contactFirstName
+            self.contactLastName = contactLastName
+            self.contactPhone = contactPhone
+            self.contactEmail = contactEmail
+            self.demoAccountName = demoAccountName
+            self.demoAccountPassword = demoAccountPassword
+            self.demoAccountRequired = demoAccountRequired
+            self.notes = notes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contactFirstName
+            case contactLastName
+            case contactPhone
+            case contactEmail
+            case demoAccountName
+            case demoAccountPassword
+            case demoAccountRequired
+            case notes
+        }
+    }
+}

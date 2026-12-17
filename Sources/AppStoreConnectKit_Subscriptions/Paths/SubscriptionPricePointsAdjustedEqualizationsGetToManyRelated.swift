@@ -1,0 +1,161 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+import AppStoreConnectKit_Core
+
+public struct SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated: Endpoint {
+    public typealias Response = SubscriptionPricePointsResponse
+
+    public var path: String {
+        return "/v1/subscriptionPricePoints/\(id)/adjustedEqualizations"
+    }
+
+    /// the id of the requested resource
+    public var id: String
+
+    public var parameters: Parameters
+
+    public init(
+        id: String,
+        parameters: Parameters
+    ) {
+        self.id = id
+        self.parameters = parameters
+    }
+
+    public func request(with baseURL: URL) throws -> URLRequest? {
+        var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: true)
+        components?.path = path
+        components?.queryItems = [
+            URLQueryItem(name: "filter[territory]", value: parameters.filter[.territory]?.joined(separator: ",")),
+            URLQueryItem(name: "filter[subscription]", value: parameters.filter[.subscription]?.joined(separator: ",")),
+            URLQueryItem(name: "filter[upfrontPricePointId]", value: parameters.filter[.upfrontPricePointId]?.joined(separator: ",")),
+            URLQueryItem(name: "filter[planType]", value: parameters.filter[.planType].joined(separator: ",")),
+            URLQueryItem(name: "fields[subscriptionPricePoints]", value: parameters.fields[.subscriptionPricePoints]?.map(\.rawValue).joined(separator: ",")),
+            URLQueryItem(name: "fields[territories]", value: parameters.fields[.territories]?.map(\.rawValue).joined(separator: ",")),
+            URLQueryItem(name: "limit", value: parameters.limit.map { String($0) }),
+            URLQueryItem(name: "include", value: parameters.include?.map(\.rawValue).joined(separator: ",")),
+        ].filter { $0.value != nil }
+        if components?.queryItems?.isEmpty ?? false {
+            components?.queryItems = nil
+        }
+        var urlRequest = components?.url.map { URLRequest(url: $0) }
+        urlRequest?.httpMethod = "GET"
+        return urlRequest
+    }
+
+    public static func response(from data: Data, urlResponse: HTTPURLResponse) throws -> Response {
+        let decoder = JSONDecoder()
+        switch urlResponse.statusCode {
+        case 200:
+            return try decoder.decode(SubscriptionPricePointsResponse.self, from: data)
+        case 400, 401, 403, 404, 429:
+            throw try decoder.decode(ErrorResponse.self, from: data)
+        default:
+            throw try decoder.decode(ErrorResponse.self, from: data)
+        }
+    }
+
+    public struct Parameters: Hashable, Sendable {
+        public var filter: Filter = Filter()
+
+        public var fields: Fields = Fields()
+
+        /// maximum resources per page
+        public var limit: Int?
+
+        /// comma-separated list of relationships to include
+        public var include: [Include]?
+
+        public init(
+            limit: Int? = nil,
+            include: [Include]? = nil
+        ) {
+            self.limit = limit
+            self.include = include
+        }
+
+        public struct Filter: Hashable, Sendable {
+            public subscript<T: Hashable & Sendable>(_ relation: RelationKey<Filter, T>) -> T {
+                get { values[relation.relation] }
+                set { values[relation.relation] = newValue }
+            }
+
+            private var values = RelationValues()
+        }
+
+        public struct Fields: Hashable, Sendable {
+            public subscript<T: Hashable & Sendable>(_ relation: RelationKey<Fields, T>) -> T {
+                get { values[relation.relation] }
+                set { values[relation.relation] = newValue }
+            }
+
+            private var values = RelationValues()
+        }
+
+        public struct FieldsSubscriptionPricePoints: Hashable, Codable, RawRepresentable, CustomStringConvertible, Sendable {
+            public static var customerPrice: Self { Self(rawValue: "customerPrice") }
+            public static var proceeds: Self { Self(rawValue: "proceeds") }
+            public static var proceedsYear2: Self { Self(rawValue: "proceedsYear2") }
+            public static var territory: Self { Self(rawValue: "territory") }
+            public static var equalizations: Self { Self(rawValue: "equalizations") }
+            public static var adjustedEqualizations: Self { Self(rawValue: "adjustedEqualizations") }
+            public var description: String { return rawValue }
+            public var rawValue: String
+            public init(rawValue: String) {
+                self.rawValue = rawValue
+            }
+        }
+
+        public enum FieldsTerritories: String, Hashable, Codable, Sendable {
+            case currency
+        }
+
+        public enum Include: String, Hashable, Codable, Sendable {
+            case territory
+        }
+    }
+}
+
+extension RelationKey where Group == SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Filter {
+    /// filter by id(s) of related 'territory'
+    public static var territory: RelationKey<SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Filter, [String]?> {
+        .init(Relation(key: "filter[territory]"))
+    }
+}
+
+extension RelationKey where Group == SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Filter {
+    /// filter by id(s) of related 'subscription'
+    public static var subscription: RelationKey<SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Filter, [String]?> {
+        .init(Relation(key: "filter[subscription]"))
+    }
+}
+
+extension RelationKey where Group == SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Filter {
+    /// filter by upfrontPricePointId
+    public static var upfrontPricePointId: RelationKey<SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Filter, [String]?> {
+        .init(Relation(key: "filter[upfrontPricePointId]"))
+    }
+}
+
+extension RelationKey where Group == SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Filter {
+    /// filter by planType
+    public static var planType: RelationKey<SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Filter, [String]> {
+        .init(Relation(key: "filter[planType]"))
+    }
+}
+
+extension RelationKey where Group == SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Fields {
+    /// the fields to include for returned resources of type subscriptionPricePoints
+    public static var subscriptionPricePoints: RelationKey<SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Fields, [SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.FieldsSubscriptionPricePoints]?> {
+        .init(Relation(key: "fields[subscriptionPricePoints]"))
+    }
+}
+
+extension RelationKey where Group == SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Fields {
+    /// the fields to include for returned resources of type territories
+    public static var territories: RelationKey<SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.Fields, [SubscriptionPricePointsAdjustedEqualizationsGetToManyRelated.Parameters.FieldsTerritories]?> {
+        .init(Relation(key: "fields[territories]"))
+    }
+}
