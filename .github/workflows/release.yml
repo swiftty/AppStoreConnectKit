@@ -5,22 +5,85 @@ on:
     inputs:
       version:
         type: choice
-        description: "patch | minor | major"
+        description: "breaking | update"
         required: true
         options:
-          - patch
-          - minor
-          - major
+          - breaking
+          - update
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: swiftty/nextversion@v0.0.1
-        id: nextversion
         with:
-          bump: ${{ github.event.inputs.version }}
+          fetch-depth: 0
+      - name: compute next version
+        id: nextversion
+        env:
+          BUMP: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+
+          # 最新の x.y.z タグを取得する
+          latest="$(git tag --list | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -t. -k1,1nr -k2,2nr -k3,3nr | head -n 1 || true)"
+          latest="${latest:-0.0.0}"
+          IFS=. read -r major minor patch <<< "$latest"
+
+          case "$BUMP" in
+            breaking)
+              # ライブラリ構造が大きく変化した場合。minor は API バージョンを表すため維持する
+              major=$((10#$major + 1))
+              patch=0
+              ;;
+            update)
+              # App Store Connect API のバージョン x.y.z を x00y00z として埋め込む
+              api_version_file="Sources/AppStoreConnectKit_Core/APIVersion.swift"
+              API_VERSION="$(sed -nE 's/^[[:space:]]*public let API_VERSION[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$api_version_file")"
+              if [[ ! "$API_VERSION" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+                echo "::error::${api_version_file} の API_VERSION を x.y.z 形式で取得できませんでした (取得値: '${API_VERSION}')"
+                exit 1
+              fi
+              api_major=$((10#${BASH_REMATCH[1]}))
+              api_minor=$((10#${BASH_REMATCH[2]}))
+              api_patch=$((10#${BASH_REMATCH[3]}))
+              if (( api_minor > 99 || api_patch > 99 )); then
+                echo "::error::x00y00z として埋め込むため、API_VERSION の minor/patch は 0-99 である必要があります (取得値: '${API_VERSION}')"
+                exit 1
+              fi
+              api_encoded=$((api_major * 10000 + api_minor * 100 + api_patch))
+              if (( api_encoded != 10#$minor )); then
+                # API バージョンが変わった場合は minor を更新し、patch をリセットする
+                minor=$api_encoded
+                patch=0
+              else
+                # API バージョンが同じ場合はバグ修正・構造を壊さない変更として patch を進める
+                patch=$((10#$patch + 1))
+              fi
+              ;;
+            *)
+              echo "::error::unknown version: '${BUMP}'"
+              exit 1
+              ;;
+          esac
+
+          next="${major}.${minor}.${patch}"
+
+          if git rev-parse -q --verify "refs/tags/${next}" > /dev/null; then
+            echo "::error::tag ${next} は既に存在します"
+            exit 1
+          fi
+
+          echo "latest=${latest}" >> "$GITHUB_OUTPUT"
+          echo "next=${next}" >> "$GITHUB_OUTPUT"
+          echo "next version: ${next} (from ${latest})"
       - name: git settings
         run: |
           # https://qiita.com/thaim/items/3d1a4d09ec4a7d8844ce
@@ -30,9 +93,13 @@ jobs:
         run: |
           sed -i -E 's/from: \"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\"/from: \"${{ steps.nextversion.outputs.next }}\"/g' README.md
 
-          git add README.md
-          git commit -m 'update README.md'
-          git push origin main
+          if git diff --quiet README.md; then
+            echo "README.md is already up to date"
+          else
+            git add README.md
+            git commit -m 'update README.md'
+            git push origin main
+          fi
       - uses: softprops/action-gh-release@v3.0.6
         with:
           generate_release_notes: true
