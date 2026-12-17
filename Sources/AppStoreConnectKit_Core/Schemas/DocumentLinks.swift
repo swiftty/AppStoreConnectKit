@@ -1,9 +1,9 @@
 import Foundation
 
 public struct DocumentLinks: Hashable, Codable, Sendable {
-    public var `self`: URL
+    public var `self`: Link
 
-    public init(self _self: URL) {
+    public init(self _self: Link) {
         self.`self` = _self
     }
 

@@ -163,9 +163,9 @@ extension GameCenterMatchmakingBooleanRuleResultsV1MetricResponse.DataValue.Dime
 
 extension GameCenterMatchmakingBooleanRuleResultsV1MetricResponse.DataValue.Dimensions.ResultValue {
     public struct Links: Hashable, Codable, Sendable {
-        public var groupBy: URL?
+        public var groupBy: Link?
 
-        public init(groupBy: URL? = nil) {
+        public init(groupBy: Link? = nil) {
             self.groupBy = groupBy
         }
 
@@ -177,13 +177,13 @@ extension GameCenterMatchmakingBooleanRuleResultsV1MetricResponse.DataValue.Dime
 
 extension GameCenterMatchmakingBooleanRuleResultsV1MetricResponse.DataValue.Dimensions.GameCenterMatchmakingQueue {
     public struct Links: Hashable, Codable, Sendable {
-        public var groupBy: URL?
+        public var groupBy: Link?
 
-        public var related: URL?
+        public var related: Link?
 
         public init(
-            groupBy: URL? = nil,
-            related: URL? = nil
+            groupBy: Link? = nil,
+            related: Link? = nil
         ) {
             self.groupBy = groupBy
             self.related = related

@@ -1,9 +1,9 @@
 import Foundation
 
 public struct ResourceLinks: Hashable, Codable, Sendable {
-    public var `self`: URL?
+    public var `self`: Link?
 
-    public init(self _self: URL? = nil) {
+    public init(self _self: Link? = nil) {
         self.`self` = _self
     }
 

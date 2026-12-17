@@ -1,16 +1,16 @@
 import Foundation
 
 public struct PagedDocumentLinks: Hashable, Codable, Sendable {
-    public var `self`: URL
+    public var `self`: Link
 
-    public var first: URL?
+    public var first: Link?
 
-    public var next: URL?
+    public var next: Link?
 
     public init(
-        self _self: URL,
-        first: URL? = nil,
-        next: URL? = nil
+        self _self: Link,
+        first: Link? = nil,
+        next: Link? = nil
     ) {
         self.`self` = _self
         self.first = first

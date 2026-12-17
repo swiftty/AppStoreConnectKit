@@ -1,13 +1,13 @@
 import Foundation
 
 public struct RelationshipLinks: Hashable, Codable, Sendable {
-    public var `self`: URL?
+    public var `self`: Link?
 
-    public var related: URL?
+    public var related: Link?
 
     public init(
-        self _self: URL? = nil,
-        related: URL? = nil
+        self _self: Link? = nil,
+        related: Link? = nil
     ) {
         self.`self` = _self
         self.related = related

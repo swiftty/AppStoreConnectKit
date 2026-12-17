@@ -154,9 +154,9 @@ extension GameCenterMatchmakingAppRequestsV1MetricResponse.DataValue.Dimensions 
 
 extension GameCenterMatchmakingAppRequestsV1MetricResponse.DataValue.Dimensions.ResultValue {
     public struct Links: Hashable, Codable, Sendable {
-        public var groupBy: URL?
+        public var groupBy: Link?
 
-        public init(groupBy: URL? = nil) {
+        public init(groupBy: Link? = nil) {
             self.groupBy = groupBy
         }
 

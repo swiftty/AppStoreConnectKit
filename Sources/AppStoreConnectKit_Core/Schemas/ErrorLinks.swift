@@ -1,12 +1,12 @@
 import Foundation
 
 public struct ErrorLinks: Hashable, Codable, Sendable {
-    public var about: URL?
+    public var about: Link?
 
     public var associated: Associated?
 
     public init(
-        about: URL? = nil,
+        about: Link? = nil,
         associated: Associated? = nil
     ) {
         self.about = about
@@ -21,7 +21,7 @@ public struct ErrorLinks: Hashable, Codable, Sendable {
 
 extension ErrorLinks {
     public enum Associated: Hashable, Codable, Sendable {
-        case url(URL)
+        case link(Link)
 
         case object(Object)
 
@@ -29,7 +29,7 @@ extension ErrorLinks {
             self = try {
                 var lastError: any Error!
                 do {
-                    return .url(try URL(from: decoder))
+                    return .link(try Link(from: decoder))
                 } catch {
                     lastError = error
                 }
@@ -44,7 +44,7 @@ extension ErrorLinks {
 
         public func encode(to encoder: any Encoder) throws {
             switch self {
-            case .url(let value):
+            case .link(let value):
                 try value.encode(to: encoder)
             case .object(let value):
                 try value.encode(to: encoder)
@@ -55,12 +55,12 @@ extension ErrorLinks {
 
 extension ErrorLinks.Associated {
     public struct Object: Hashable, Codable, Sendable {
-        public var href: URL?
+        public var href: Link?
 
         public var meta: Meta?
 
         public init(
-            href: URL? = nil,
+            href: Link? = nil,
             meta: Meta? = nil
         ) {
             self.href = href
