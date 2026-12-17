@@ -48,6 +48,12 @@ public struct GameCenterDetailsGameCenterChallengesGetToManyRelated: Endpoint {
         return urlRequest
     }
 
+    /// - 200: List of GameCenterChallenges
+    /// - 400: Parameter error(s)
+    /// - 401: Unauthorized error(s)
+    /// - 403: Forbidden error
+    /// - 404: Not found error
+    /// - 429: Rate limit exceeded error
     public static func response(from data: Data, urlResponse: HTTPURLResponse) throws -> Response {
         let decoder = JSONDecoder()
         switch urlResponse.statusCode {
