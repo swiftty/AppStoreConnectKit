@@ -2,6 +2,7 @@ import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif
+import AppStoreConnectKitRuntime
 import AppStoreConnectKit_Core
 
 public struct BetaCrashLogsGetInstance: Endpoint {

@@ -16,6 +16,10 @@ let package = Package(
             targets: ["AppStoreConnectKit_Core"]
         ),
         .library(
+            name: "AppStoreConnectKitRuntime",
+            targets: ["AppStoreConnectKitRuntime"]
+        ),
+        .library(
             name: "AppStoreConnectKit_AlternativeDistribution",
             targets: ["AppStoreConnectKit_AlternativeDistribution"]
         ),
@@ -89,6 +93,7 @@ let package = Package(
             name: "AppStoreConnectKit",
             dependencies: [
                 "AppStoreConnectKit_Core",
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_AlternativeDistribution",
                 "AppStoreConnectKit_AppAssets",
                 "AppStoreConnectKit_AppClips",
@@ -112,104 +117,127 @@ let package = Package(
             name: "AppStoreConnectKit_Core"
         ),
         .target(
+            name: "AppStoreConnectKitRuntime",
+            dependencies: [
+                "AppStoreConnectKit_Core",
+            ]
+        ),
+        .target(
             name: "AppStoreConnectKit_AlternativeDistribution",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_AppAssets",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_AppClips",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_AppStoreVersions",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_Apps",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_Builds",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_CustomerReviews",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_GameCenter",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_InAppPurchases",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_Provisioning",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_Reporting",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_ReviewSubmissions",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_Subscriptions",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_TestFlight",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_UsersAndAccess",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_Webhooks",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),
         .target(
             name: "AppStoreConnectKit_XcodeCloud",
             dependencies: [
+                "AppStoreConnectKitRuntime",
                 "AppStoreConnectKit_Core",
             ]
         ),

@@ -1,4 +1,5 @@
 @_exported import AppStoreConnectKit_Core
+@_exported import AppStoreConnectKitRuntime
 @_exported import AppStoreConnectKit_AlternativeDistribution
 @_exported import AppStoreConnectKit_AppAssets
 @_exported import AppStoreConnectKit_AppClips
