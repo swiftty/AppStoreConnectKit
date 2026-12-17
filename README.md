@@ -17,7 +17,7 @@ dependencies: [
 ```swift
 import AppStoreConnectKit
 
-var endpoint = V1.Apps.GET()
+var endpoint = AppsGetCollection()
 endpoint.parameters.fields[.apps] = [.name, .bundleId]
 endpoint.parameters.limit[.builds] = 5
 
@@ -34,7 +34,7 @@ print(response.data)
 ### Paging
 
 ```swift
-guard let endpoint = Cursor<V1.Apps.GET>(url: response.links.next) else { return }
+guard let endpoint = Cursor<AppsGetCollection>(url: response.links.next) else { return }
 
 guard var request = try URLRequest(endpoint: endpoint) else { return }
 request.setValue("Bearer \(<# json web token #>)", forHTTPHeaderField: "Authorization")
