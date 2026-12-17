@@ -8,7 +8,7 @@ App Store Connect API for Swift.
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/swiftty/AppStoreConnectKit", from: "1.3.0")
+    .package(url: "https://github.com/swiftty/AppStoreConnectKit", from: "2.0.0")
 ]
 ```
 
