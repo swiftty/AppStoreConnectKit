@@ -3,7 +3,7 @@ import Foundation
 import FoundationNetworking
 #endif
 
-public protocol Endpoint {
+public protocol Endpoint: SendableMetatype {
     associatedtype Parameters
     associatedtype Response
 
