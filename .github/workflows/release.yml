@@ -100,7 +100,7 @@ jobs:
             git commit -m 'update README.md'
             git push origin main
           fi
-      - uses: softprops/action-gh-release@v3.1.0
+      - uses: softprops/action-gh-release@v3.1.1
         with:
           generate_release_notes: true
           tag_name: ${{ steps.nextversion.outputs.next }}
